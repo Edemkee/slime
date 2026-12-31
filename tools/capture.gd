@@ -52,6 +52,7 @@ func _go() -> void:
 	main.autopilot = _drive
 	for s in shots:
 		seed(5)
+		main.cards.close()   # the tool jumps between screens; the game itself never leaves open cards
 		match s:
 			"title":
 				await snap(s)

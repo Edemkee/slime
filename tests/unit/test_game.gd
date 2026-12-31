@@ -51,7 +51,15 @@ func test_chest_opens_cards_and_play_goes_on() -> void:
 	e.pos = main.run.sim.centroid
 	_frames(5)
 	assert_eq(main.state, Main.CARDS)
+	# Escape and losing focus must not open the menu, or giving up would leave the cards on the shop.
+	var esc := InputEventKey.new()
+	esc.keycode = KEY_ESCAPE
+	esc.pressed = true
+	main._unhandled_input(esc)
+	main._notification(NOTIFICATION_APPLICATION_FOCUS_OUT)
+	assert_false(main.paused)
 	main._on_card(0)
+	assert_false(main.cards.visible)
 	assert_eq(main.state, Main.RUN)
 	assert_eq(main.run.loot.size(), 1)
 
