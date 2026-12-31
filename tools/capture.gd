@@ -142,6 +142,27 @@ func _go() -> void:
 				await wait(0.2)
 				await snap(s)
 				main._pause(false)
+			"perf":
+				# A busy late run without vsync: prints the frame rate at this window size.
+				DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+				_rich()
+				main.menu.close()
+				main.start_run({}, 21)
+				main.run.stats.add("loot", {"calm": 9.0, "grip": 2.0, "drop_rate": 3.0})
+				for k in 6:
+					main.run._add_buddy()
+				main.run.powers["frenzy"] = 30.0
+				main.run.power_len["frenzy"] = 30.0
+				await wait(1.5)
+				var t0 := Time.get_ticks_usec()
+				var worst := 0
+				var last := t0
+				for k in 400:
+					await process_frame
+					var now := Time.get_ticks_usec()
+					worst = maxi(worst, now - last)
+					last = now
+				print("PERF %s: %.0f fps, worst frame %.1f ms, %d things" % [root.size, 400e6 / (last - t0), worst / 1000.0, main.run.ents.size()])
 			"dark":
 				_rich()
 				main.menu.close()

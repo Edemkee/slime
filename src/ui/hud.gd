@@ -55,13 +55,17 @@ func _process(dt: float) -> void:
 	queue_redraw()
 
 
-func _str(at: Vector2, body: String, size: int, color := Color.WHITE, align := 0, outline := 10, weight := 900) -> float:
+## Text. Animate it with `zoom`, never with `size`: every new size makes the font redraw all its letters,
+## which froze the game for more than a second on a 4K screen.
+func _str(at: Vector2, body: String, size: int, color := Color.WHITE, align := 0, outline := 10, weight := 900, zoom := 1.0) -> float:
 	var f := Look.font(weight)
 	var w := f.get_string_size(body, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
-	at.x -= w * 0.5 * align
+	draw_set_transform(at, 0.0, Vector2.ONE * zoom)
+	var from := Vector2(-w * 0.5 * align, 0)
 	if outline > 0:
-		draw_string_outline(f, at, body, HORIZONTAL_ALIGNMENT_LEFT, -1, size, outline, Color(Look.INK, color.a))
-	draw_string(f, at, body, HORIZONTAL_ALIGNMENT_LEFT, -1, size, color)
+		draw_string_outline(f, from, body, HORIZONTAL_ALIGNMENT_LEFT, -1, size, outline, Color(Look.INK, color.a))
+	draw_string(f, from, body, HORIZONTAL_ALIGNMENT_LEFT, -1, size, color)
+	draw_set_transform(Vector2.ZERO)
 	return w
 
 
@@ -85,13 +89,13 @@ func _draw() -> void:
 	var mid := w * 0.5
 	# drops, score
 	_icon(Look.tex("icons/drop.png"), Vector2(58, 60), 84.0 + 14.0 * _pulse)
-	_str(Vector2(104, 80), Look.num(_drops), int(54 + 6 * _pulse), Look.GREEN)
+	_str(Vector2(104, 80), Look.num(_drops), 54, Look.GREEN, 0, 10, 900, 1.0 + 0.11 * _pulse)
 	_str(Vector2(34, 132), "Score %s" % Look.num(run.score), 26, Look.MUTED, 0, 8, 700)
 	if run.combo > 1:
 		var m := run.combo_mult()
 		var c := Look.GOLD if m >= run.combo_cap() - 0.001 else Color.WHITE
-		_str(Vector2(34, 184), "x%.1f" % m, int(42 + 12 * _combo_pop), c)
-		_bar(Rect2(130, 160, 130, 16), run.combo_left / 3.5, c)
+		_str(Vector2(34, 184), "x%.1f" % m, 42, c, 0, 10, 900, 1.0 + 0.28 * _combo_pop)
+		_bar(Rect2(166, 160, 130, 16), run.combo_left / 3.5, c)
 	# level
 	var l := run.level
 	var goal_text := " / %d" % run.challenge.goal if not run.challenge.is_empty() else ""
@@ -142,7 +146,7 @@ func _draw() -> void:
 	# goal
 	if not run.goal.is_empty():
 		var g := run.goal
-		var r := Rect2(mid - 250, 204, 500, 86)
+		var r := Rect2(28, 214, 500, 86)
 		draw_style_box(Look.box(Color(0.12, 0.08, 0.25, 0.85), 20, 3, Look.GOLD, 0), r)
 		_icon(Look.icon(g.id), r.position + Vector2(46, 42), 66.0)
 		var progress := "" if g.id in ["gust", "clean"] else "  %s/%s" % ["%.1f" % g.done if g.id in ["glow", "air"] else str(int(g.done)), str(int(g.need))]
@@ -152,8 +156,8 @@ func _draw() -> void:
 	if _banner_t < 1.9:
 		var k := minf(_banner_t * 5.0, 1.0)
 		var a := clampf((1.9 - _banner_t) * 3.0, 0.0, 1.0)
-		var s := int(lerpf(150.0, 92.0, 1.0 - pow(1.0 - k, 3.0)))
-		_str(Vector2(mid, size.y * 0.40), _banner, s, Color(_banner_color, a * k), 1, 20)
+		var zoom := lerpf(1.63, 1.0, 1.0 - pow(1.0 - k, 3.0))
+		_str(Vector2(mid, size.y * 0.40), _banner, 92, Color(_banner_color, a * k), 1, 20, 900, zoom)
 		if _banner_sub != "":
 			_str(Vector2(mid, size.y * 0.40 + 58), _banner_sub, 34, Color(1, 1, 1, a * k), 1, 10, 800)
 	if _hint != "":

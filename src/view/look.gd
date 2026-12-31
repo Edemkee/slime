@@ -35,6 +35,12 @@ static var _cache := {}
 static var _fonts := {}
 
 
+## Static caches outlive the renderer, and freeing them after it crashes the game on exit.
+static func clear() -> void:
+	_cache.clear()
+	_fonts.clear()
+
+
 static func tex(path: String) -> Texture2D:
 	if not _cache.has(path):
 		_cache[path] = load("res://assets/art/" + path)

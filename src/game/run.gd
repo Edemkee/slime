@@ -123,6 +123,8 @@ func _fill_params() -> void:
 		p.firmness = 0.002
 	else:
 		p.firmness = 0.0
+	# A firm slime needs its full area, or the slack skin crumples into spikes.
+	p.fill = move_toward(p.fill, 0.97 if p.firmness > 0.0 else 0.65, 0.04)
 	if safe > 0.0:
 		p.wobble *= 0.3
 	p.wall = 0.9 if powers.has("guard") or safe > 0.0 else 0.0
@@ -650,7 +652,7 @@ func _collect(e: Ent) -> void:
 			chest_meter += stats.val("chest_rate")
 			if chest_meter >= chest_need and stats.val("chest_rate") > 0:
 				chest_meter -= chest_need
-				chest_need += 6.0
+				chest_need += 18.0
 				_drop_chest(0)
 		"power":
 			var d := Catalog.find(Catalog.POWERUPS, e.sub)

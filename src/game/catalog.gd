@@ -45,15 +45,15 @@ const PERKS := [
 	{"id": "r_grip", "name": "Royal Grip", "desc": "Grips the plate %s better", "fx": {"grip": 0.14}, "max": 10, "cost": 2, "step": 1.0},
 	{"id": "r_calm", "name": "Royal Calm", "desc": "Wobbles %s less", "fx": {"calm": 0.14}, "max": 10, "cost": 2, "step": 1.0},
 	{"id": "r_value", "name": "Golden Appetite", "desc": "Drops are worth %s more", "fx": {"drop_value": 0.60}, "max": 10, "cost": 1, "step": 1.0},
-	{"id": "r_cheap", "name": "Bulk Buyer", "desc": "Upgrades cost %s less", "fx": {"discount": 0.08}, "max": 5, "cost": 2, "step": 2.0},
-	{"id": "r_turbo", "name": "Fast Service", "desc": "Levels pass %s faster", "fx": {"turbo": 0.10}, "max": 5, "cost": 3, "step": 2.0},
-	{"id": "r_head", "name": "Head Start", "desc": "Start one level later, with the drops you skipped", "fx": {"head_start": 1.0}, "max": 5, "cost": 3, "step": 2.0},
+	{"id": "r_cheap", "name": "Bulk Buyer", "desc": "Upgrades cost %s less", "fx": {"discount": 0.10}, "max": 4, "cost": 2, "step": 2.0},
+	{"id": "r_turbo", "name": "Fast Service", "desc": "Levels pass %s faster", "fx": {"turbo": 0.12}, "max": 4, "cost": 3, "step": 2.0},
+	{"id": "r_head", "name": "Head Start", "desc": "Start one level later, with the drops you skipped", "fx": {"head_start": 1.0}, "max": 4, "cost": 3, "step": 2.0},
 	{"id": "r_keep", "name": "Old Habits", "desc": "Keep one more level of every upgrade when ascending", "fx": {"keep_levels": 1.0}, "max": 4, "cost": 3, "step": 2.0},
 	{"id": "r_chest", "name": "Packed Lunch", "desc": "Start every run with a chest", "fx": {"start_chest": 1.0}, "max": 2, "cost": 4, "step": 6.0},
 	{"id": "r_saves", "name": "Nine Lives", "desc": "Saves one more fall every run", "fx": {"saves": 1.0}, "max": 2, "cost": 6, "step": 8.0},
-	{"id": "r_choice", "name": "Picky Eater", "desc": "Chests offer a fourth card", "fx": {"choices": 1.0}, "max": 1, "cost": 6, "step": 0.0},
-	{"id": "r_recipe", "name": "Recipe Book", "desc": "Maxed loot can evolve with the right partner", "fx": {"recipes": 1.0}, "max": 1, "cost": 8, "step": 0.0},
-	{"id": "r_jelly", "name": "Jelly Press", "desc": "Ascending gives %s more jelly", "fx": {"jelly": 0.15}, "max": 5, "cost": 3, "step": 2.0},
+	{"id": "r_choice", "name": "Picky Eater", "desc": "Chests offer a fourth card", "fx": {"choices": 1.0}, "max": 1, "cost": 4, "step": 0.0},
+	{"id": "r_recipe", "name": "Recipe Book", "desc": "Maxed loot can evolve with the right partner", "fx": {"recipes": 1.0}, "max": 1, "cost": 5, "step": 0.0},
+	{"id": "r_jelly", "name": "Jelly Press", "desc": "Ascending gives %s more jelly", "fx": {"jelly": 0.20}, "max": 4, "cost": 3, "step": 2.0},
 ]
 
 ## Loot from chests, only for the current run. `rare` = lowest rarity it can show up with.
@@ -174,7 +174,7 @@ static func zone_index(level: int) -> int:
 static func jelly_for(level: int, bonus := 0.0) -> int:
 	if level < ASCEND_LEVEL:
 		return 0
-	return int(floorf((3.0 + pow(level - ASCEND_LEVEL, 1.35)) * (1.0 + bonus)))
+	return int(floorf((5.0 + 1.2 * pow(level - ASCEND_LEVEL, 1.5)) * (1.0 + bonus)))
 
 
 ## "+18%"-style text for a description with a %s in it.

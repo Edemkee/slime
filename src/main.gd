@@ -144,6 +144,11 @@ func _pause(on: bool) -> void:
 		profile.save()
 
 
+func _exit_tree() -> void:
+	Ui.click = Callable()
+	Look.clear()
+
+
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and state == RUN and not paused and not autopilot.is_valid():
 		_pause(true)

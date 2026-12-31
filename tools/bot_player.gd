@@ -10,6 +10,7 @@ const HUMAN_BUY := 2.5      ## per purchase
 var delay := 0.27
 var noise := 0.07
 var chase := true
+var aim := {}               ## evolution the player is after, once the recipe book is there
 var clock := 0.0            ## human seconds spent so far
 var run_seconds := 0.0
 
@@ -55,6 +56,8 @@ func pick(run: Run) -> int:
 	for i in run.cards.size():
 		var c := run.cards[i]
 		var s: float = 99.0 if c.evo else CARD_LOVE[c.id] * (1.0 + 0.5 * c.rarity) + (2.0 if c.level > 1 else 0.0)
+		if not aim.is_empty() and not aim.id in run.evolved and (c.id == aim.from or (c.id == aim.with and not run.loot.has(c.id))):
+			s += 40.0
 		if s > top:
 			top = s
 			best = i
@@ -110,7 +113,7 @@ func shop(p: Profile) -> int:
 
 func shop_perks(p: Profile) -> int:
 	var bought := 0
-	const LOVE := {"r_value": 1.4, "r_grip": 1.6, "r_calm": 1.8, "r_keep": 1.2, "r_saves": 1.2}
+	const LOVE := {"r_value": 1.4, "r_grip": 1.6, "r_calm": 1.8, "r_keep": 1.2, "r_saves": 1.2, "r_recipe": 2.0, "r_choice": 1.5}
 	while true:
 		var best := {}
 		var top := 0.0

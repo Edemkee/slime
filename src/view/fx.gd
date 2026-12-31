@@ -84,9 +84,11 @@ func _draw() -> void:
 	for e in _texts:
 		var k: float = e.t / e.l
 		var grow := 1.0 + 0.5 * maxf(0.0, 1.0 - e.t * 9.0)
-		var size := int(e.s * grow)
+		var size := int(e.s)   # scaled, not resized: see Hud._str
 		var w := f.get_string_size(e.b, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
 		var at: Vector2 = e.p + Vector2(-w * 0.5, -70.0 * (1.0 - pow(1.0 - k, 2.0)))
 		var a := clampf((1.0 - k) * 3.0, 0.0, 1.0)
-		draw_string_outline(f, at, e.b, HORIZONTAL_ALIGNMENT_LEFT, -1, size, 9, Color(Look.INK, a))
-		draw_string(f, at, e.b, HORIZONTAL_ALIGNMENT_LEFT, -1, size, Color(e.c, a))
+		draw_set_transform(at + Vector2(w * 0.5 * (1.0 - grow), 0.0), 0.0, Vector2.ONE * grow)
+		draw_string_outline(f, Vector2.ZERO, e.b, HORIZONTAL_ALIGNMENT_LEFT, -1, size, 9, Color(Look.INK, a))
+		draw_string(f, Vector2.ZERO, e.b, HORIZONTAL_ALIGNMENT_LEFT, -1, size, Color(e.c, a))
+		draw_set_transform(Vector2.ZERO)

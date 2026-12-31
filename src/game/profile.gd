@@ -63,7 +63,7 @@ func next_unlock() -> int:
 
 
 func cost(u: Dictionary) -> int:
-	return Catalog.upgrade_cost(u, level_of(u.id), 0.08 * perk_of("r_cheap"))
+	return Catalog.upgrade_cost(u, level_of(u.id), 0.10 * perk_of("r_cheap"))
 
 
 func can_buy(u: Dictionary) -> bool:
@@ -93,7 +93,7 @@ func buy_perk(u: Dictionary) -> bool:
 
 
 func jelly_reward() -> int:
-	return Catalog.jelly_for(climb_level, 0.15 * perk_of("r_jelly"))
+	return Catalog.jelly_for(climb_level, 0.20 * perk_of("r_jelly"))
 
 
 func ascend() -> int:
