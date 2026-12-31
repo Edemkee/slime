@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  tools:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -17,3 +17,15 @@ jobs:
         run: bash tests/test_tag_release.sh
       - name: Reference simulation invariant
         run: python3 tools/reference_sim.py --check
+
+  game:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/godot
+          key: godot-${{ hashFiles('scripts/get_godot.sh') }}
+      - name: Game tests
+        run: GODOT="$(bash scripts/get_godot.sh)" bash scripts/run_tests.sh

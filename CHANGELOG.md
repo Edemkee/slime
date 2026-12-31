@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.2.0 - 2026-12-31
+### Added
+- The complete game: tilt the plate with the mouse, eat drops, survive as the slime gets more restless
+- 19 upgrades bought with Drops, ascending for Royal Jelly, 12 permanent perks
+- Chests with a choice of loot (14 kinds, 4 rarities, 6 evolutions), 6 powerups, 4 hazards, 7 goals that pop up during a run
+- 12 challenges with permanent prizes, 8 hats, 6 kitchens, a finale at level 30
+- All art rendered with Blender, all sound and music synthesized
+- Scripted players that play the whole game to 100% to check the pacing; automated tests, also in CI
+- `play.cmd` to start the game on Windows
+### Changed
+- Design: from a score attack with a three-minute cap to an incremental game with short first runs
+- The plate follows the mouse instead of being grabbed and dragged
+
 ## v0.1.2 - 2026-11-14
 ### Changed
 - Design: "endgame bonuses" are now prestige awards earned across sessions (working assumption: a Drops currency), replacing best-score unlock thresholds

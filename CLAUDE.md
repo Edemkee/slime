@@ -2,6 +2,14 @@
 
 Newest at the top. Each entry: date, decision, reason.
 
+- 2026-12-31 - **The user wants progress at the session's own pace**: make design choices, record them, ask only what only the user can answer. Reason: user request. PLAN.md stays the queue.
+- 2026-12-31 - **The incremental design replaces the score attack** (GDD section 9). Unlocks are bought with Drops and Royal Jelly, which settles the open unlock question and `UnlockRule`. Reason: user brief.
+- 2026-12-31 - **100% must take at most 4 hours**; run `scripts/balance.sh` with delay 0.22, 0.27 and 0.32 after any change to numbers. Reason: user brief.
+- 2026-12-31 - **The plate follows the mouse**; `src/sim/goo_sim.gd` is now the reference for the physics, not `tools/reference_sim.py`. The prototype stays until the user decides (PLAN item 56). Reason: the control scheme changed.
+- 2026-12-31 - **Pinned: Godot 4.7.2, GUT 9.7.1, Blender 5.3.** GUT is vendored in `addons/gut`.
+- 2026-12-31 - **All art comes from scripts in `art/blender/`, all sound from `tools/gen_audio.py`.** Never edit the results by hand; change the script. Reason: reproducible, no licence questions. The font is Inter (OFL).
+- 2026-12-31 - **Tools and tests never touch the player's save** (`user://slime.json`); they set `profile.save_path`.
+
 - 2026-11-14 - **The prestige-award unlock method is undecided; build it behind `UnlockRule` with the Drops currency as default** and ask the user before item 19. Reason: user said the method is still open.
 - 2026-11-14 - **`tools/reference_sim.py` is the reference for the simulation**; `--check` runs in CI. If it and ARCHITECTURE.md disagree, the reference wins. Reason: a working, measured algorithm to port beats prose. Keep it until the GDScript sim passes the same checks, then decide with the user whether to keep or delete it.
 - 2026-11-14 - **An AI session never judges feel.** It uses invariant tests, bot reports and budgets; feel is decided by the user at the Human gates in PLAN.md. Reason: a model cannot play the game.
